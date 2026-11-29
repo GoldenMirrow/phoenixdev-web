@@ -1,14 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="PhoenixDev — Desarrollo de software, apps y herramientas a medida." />
+  <meta name="theme-color" content="#0a0a0a" />
   <title>PhoenixDev — Software & Apps</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="background.png" />
-  
+
   <style>
     :root {
       --bg-main: #0a0a0a;
@@ -22,8 +26,16 @@
       --font: 'Inter', system-ui, sans-serif;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: var(--font);
       background-color: var(--bg-main);
@@ -31,24 +43,82 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
-    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
     .header {
-      position: sticky; top: 0; z-index: 100;
+      position: sticky;
+      top: 0;
+      z-index: 100;
       background: var(--bg-nav);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; }
-    .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.5px; }
-    .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
-    .nav-links a { color: var(--text-muted); font-size: 0.95rem; font-weight: 500; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--text-main); }
-    .btn-nav { border: 1px solid var(--border); padding: 8px 18px; border-radius: 999px; color: var(--text-main) !important; background: var(--bg-card); transition: all 0.2s; }
-    .btn-nav:hover { background: var(--text-main); color: var(--bg-main) !important; }
 
-    .hero { padding: 120px 0 100px; text-align: center; position: relative; overflow: hidden; }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    .btn-nav {
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      color: var(--text-main) !important;
+      background: var(--bg-card);
+      transition: all 0.2s;
+    }
+
+    .btn-nav:hover {
+      background: var(--text-main);
+      color: var(--bg-main) !important;
+    }
+
+    .hero {
+      padding: 120px 0 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
     .hero::before {
       content: '';
       position: absolute;
@@ -61,88 +131,288 @@
       background-size: contain;
       background-position: center;
       background-repeat: no-repeat;
-      opacity: 0.4;
-      mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
-      -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 85%);
+      opacity: 0.15;
+      mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+      -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
       z-index: 0;
       pointer-events: none;
     }
-    .hero-content { position: relative; z-index: 1; }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
     .badge {
-      display: inline-block; padding: 6px 16px; border: 1px solid var(--border);
-      border-radius: 999px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px;
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
       background: var(--bg-card);
     }
-    .hero h1 { 
-      font-size: clamp(2.5rem, 6vw, 4rem); 
-      font-weight: 800; 
-      line-height: 1.1; 
-      letter-spacing: -0.03em; 
-      margin-bottom: 24px; 
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
       text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
     }
-    .hero-sub { 
-      color: var(--text-muted); 
-      font-size: 1.15rem; 
-      max-width: 650px; 
-      margin: 0 auto 40px; 
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.15rem;
+      max-width: 650px;
+      margin: 0 auto 40px;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
     }
-    
-    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 64px; }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+
     .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 1rem;
-      transition: all 0.2s; border: 1px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.2s;
+      border: 1px solid transparent;
     }
-    .btn-primary { background: var(--text-main); color: var(--bg-main); }
-    .btn-primary:hover { opacity: 0.8; transform: translateY(-2px); }
-    .btn-ghost { background: transparent; color: var(--text-main); border-color: var(--border); }
-    .btn-ghost:hover { border-color: var(--text-muted); background: var(--bg-card); }
 
-    .hero-stats { display: flex; gap: 60px; justify-content: center; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 40px; max-width: 600px; margin: 0 auto; }
-    .hero-stats div { display: flex; flex-direction: column; }
-    .hero-stats strong { font-size: 2.2rem; font-weight: 800; color: var(--text-main); }
-    .hero-stats span { font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+    .btn-primary {
+      background: var(--text-main);
+      color: var(--bg-main);
+    }
 
-    .section { padding: 100px 0; border-top: 1px solid var(--border); }
-    .section-head { text-align: center; margin-bottom: 60px; }
-    .eyebrow { color: var(--text-muted); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.15em; }
-    .section h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; letter-spacing: -0.02em; margin: 10px 0 16px; }
-    .section-head p { color: var(--text-muted); font-size: 1.05rem; }
+    .btn-primary:hover {
+      opacity: 0.8;
+      transform: translateY(-2px);
+    }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--text-muted);
+      background: var(--bg-card);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 60px;
+      justify-content: center;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+      padding-top: 40px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .hero-stats div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-stats strong {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .hero-stats span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    .section {
+      padding: 100px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .eyebrow {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .section h2 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 10px 0 16px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
     .card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
       transition: transform 0.2s, border-color 0.2s;
-      display: flex; flex-direction: column; gap: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
     }
-    .card:hover { transform: translateY(-4px); border-color: #444; }
-    .card h3 { font-size: 1.25rem; font-weight: 700; color: var(--text-main); }
-    .card p { color: var(--text-muted); font-size: 0.95rem; flex: 1; }
-    .card-meta { display: flex; gap: 16px; font-size: 0.85rem; color: var(--text-muted); margin-top: 8px; font-weight: 500; }
-    .lang-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 6px; }
-    .card-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-    .btn-sm { padding: 8px 16px; font-size: 0.85rem; border-radius: 8px; }
 
-    .skeleton { height: 220px; background: var(--bg-card); border-radius: var(--radius); animation: pulse 1.5s infinite; border: 1px solid var(--border); }
-    @keyframes pulse { 0%, 100% { opacity: 0.6 } 50% { opacity: 1 } }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #444;
+    }
 
-    .footer { border-top: 1px solid var(--border); padding: 40px 0; background: var(--bg-main); }
-    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; color: var(--text-muted); font-size: 0.9rem; }
-    .footer-links { display: flex; gap: 24px; }
-    .footer-links a { color: var(--text-muted); transition: color 0.2s; }
-    .footer-links a:hover { color: var(--text-main); }
+    .card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      overflow-wrap: anywhere;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .lang-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    .skeleton {
+      height: 220px;
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      animation: pulse 1.5s infinite;
+      border: 1px solid var(--border);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .status {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      background: var(--bg-main);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-main);
+    }
 
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .hero { padding: 80px 0 60px; }
-      .hero-stats { gap: 30px; }
-      .grid { grid-template-columns: 1fr; }
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 80px 0 60px;
+      }
+
+      .hero-stats {
+        gap: 30px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 70px 0;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <header class="header">
@@ -150,10 +420,15 @@
       <a href="#" class="logo">
         <span>PhoenixDev</span>
       </a>
+
       <ul class="nav-links">
         <li><a href="#proyectos">Proyectos</a></li>
         <li><a href="#apps">Apps</a></li>
-        <li><a href="https://github.com/GoldenMirrow" target="_blank">GitHub</a></li>
+        <li>
+          <a href="https://github.com/GoldenMirrow"
+             target="_blank"
+             rel="noopener noreferrer">GitHub</a>
+        </li>
         <li><a href="#contacto" class="btn-nav">Contacto</a></li>
       </ul>
     </nav>
@@ -161,125 +436,580 @@
 
   <section class="hero container">
     <div class="hero-content">
+
       <span class="badge">Disponible para proyectos</span>
-      <h1>Construyo software que<br>resuelve problemas reales.</h1>
+
+      <h1>
+        Construyo software que<br>
+        resuelve problemas reales.
+      </h1>
+
       <p class="hero-sub">
         Desarrollo de apps, bots, herramientas de automatización y proyectos open source.
         Todo publicado, todo descargable, todo en GitHub.
       </p>
+
       <div class="hero-actions">
         <a href="#proyectos" class="btn btn-primary">Ver proyectos</a>
-        <a href="https://github.com/GoldenMirrow" target="_blank" class="btn btn-ghost">Perfil de GitHub</a>
+
+        <a href="https://github.com/GoldenMirrow"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-ghost">
+          Perfil de GitHub
+        </a>
       </div>
-      
+
       <div class="hero-stats">
-        <div><strong id="statRepos">—</strong><span>Repos</span></div>
-        <div><strong id="statStars">—</strong><span>Estrellas</span></div>
-        <div><strong id="statApps">—</strong><span>Apps</span></div>
+        <div>
+          <strong id="statRepos">—</strong>
+          <span>Repos</span>
+        </div>
+
+        <div>
+          <strong id="statStars">—</strong>
+          <span>Estrellas</span>
+        </div>
+
+        <div>
+          <strong id="statApps">—</strong>
+          <span>Releases</span>
+        </div>
       </div>
+
     </div>
   </section>
 
   <section id="proyectos" class="section container">
+
     <div class="section-head">
       <span class="eyebrow">Open Source</span>
-      <h2>Proyectos recientes</h2>
-      <p>Cargados en vivo desde GitHub.</p>
+      <h2>Proyectos destacados</h2>
+      <p>Los proyectos más relevantes de GitHub, seleccionados automáticamente.</p>
     </div>
+
     <div class="grid" id="reposGrid">
       <div class="skeleton"></div>
       <div class="skeleton"></div>
-      <div class="skeleton"></div>
     </div>
+
   </section>
 
   <section id="apps" class="section container">
+
     <div class="section-head">
       <span class="eyebrow">Descargas</span>
       <h2>Apps & Releases</h2>
-      <p>Descarga directa de las últimas versiones.</p>
+      <p>Las últimas versiones publicadas en GitHub.</p>
     </div>
+
     <div class="grid" id="appsGrid">
-      <div class="card">
-        <h3>TG Indexer</h3>
-        <p>Indexador personal de Telegram con búsqueda, streaming y bot de WhatsApp.</p>
-        <div class="card-actions">
-          <a href="https://github.com/GoldenMirrow/TG" target="_blank" class="btn btn-sm btn-ghost">Código</a>
-          <a href="https://github.com/GoldenMirrow/TG/releases/download/TG-indexer-v1.0/TG-Indexer-v1.0.zip" class="btn btn-sm btn-primary">Descargar</a>
-        </div>
-      </div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
     </div>
+
+    <p class="status" id="updateStatus">
+      Conectando con GitHub...
+    </p>
+
   </section>
 
-  <section id="contacto" class="section container" style="text-align: center;">
+  <section id="contacto"
+           class="section container"
+           style="text-align: center;">
+
     <span class="eyebrow">Contacto</span>
-    <h2 style="margin-bottom: 16px;">¿Tienes un proyecto en mente?</h2>
-    <p style="color: var(--text-muted); margin-bottom: 32px;">Escríbeme y te respondo lo antes posible.</p>
+
+    <h2 style="margin-bottom: 16px;">
+      ¿Tienes un proyecto en mente?
+    </h2>
+
+    <p style="color: var(--text-muted); margin-bottom: 32px;">
+      Escríbeme y te respondo lo antes posible.
+    </p>
+
     <div class="hero-actions" style="margin-bottom: 0;">
-      <a href="mailto:mirrowgolden4927@gmail.com" class="btn btn-primary">Enviar un correo</a>
+      <a href="mailto:mirrowgolden4927@gmail.com"
+         class="btn btn-primary">
+        Enviar un correo
+      </a>
     </div>
+
   </section>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p>© <span id="year"></span> PhoenixDev. Hecho con código.</p>
+
+      <p>
+        © <span id="year"></span> PhoenixDev. Hecho con código.
+      </p>
+
       <div class="footer-links">
         <a href="#proyectos">Proyectos</a>
-        <a href="https://github.com/GoldenMirrow" target="_blank">GitHub</a>
+
+        <a href="https://github.com/GoldenMirrow"
+           target="_blank"
+           rel="noopener noreferrer">
+          GitHub
+        </a>
       </div>
+
     </div>
   </footer>
 
   <script>
-    const GITHUB_USER = 'GoldenMirrow';
-    const MAX_REPOS = 6;
+    // ==========================================
+    // CONFIGURACIÓN
+    // ==========================================
 
-    document.getElementById('year').textContent = new Date().getFullYear();
-    document.getElementById('statApps').textContent = document.querySelectorAll('#appsGrid .card').length;
+    const GITHUB_USER = 'GoldenMirrow';
+
+    const MAX_REPOS = 3;
+    const RELEASE_SCAN = 12;
+    const MAX_RELEASES = 6;
+
+    const REFRESH_INTERVAL = 15 * 60 * 1000;
+
+    const API = 'https://api.github.com';
+
+    let lastRefresh = 0;
+    let isLoading = false;
+
+    const $ = id => document.getElementById(id);
+
+    $('year').textContent = new Date().getFullYear();
 
     const LANG_COLORS = {
-      JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5',
-      HTML: '#e34c26', CSS: '#563d7c', Go: '#00ADD8', Rust: '#dea584'
+      JavaScript: '#f1e05a',
+      TypeScript: '#3178c6',
+      Python: '#3572A5',
+      HTML: '#e34c26',
+      CSS: '#563d7c',
+      Go: '#00ADD8',
+      Rust: '#dea584',
+      Java: '#b07219',
+      Kotlin: '#A97BFF',
+      C: '#555555',
+      'C++': '#f34b7d',
+      CSharp: '#178600',
+      PHP: '#4F5D95',
+      Swift: '#F05138'
     };
 
-    async function loadRepos() {
-      const grid = document.getElementById('reposGrid');
+    // ==========================================
+    // UTILIDADES
+    // ==========================================
+
+    async function githubFetch(url) {
+      const response = await fetch(url, {
+        headers: {
+          Accept: 'application/vnd.github+json'
+        },
+        cache: 'no-store'
+      });
+
+      if (!response.ok) {
+        throw new Error(`GitHub API: ${response.status}`);
+      }
+
+      return response.json();
+    }
+
+    function createElement(tag, className, text) {
+      const element = document.createElement(tag);
+
+      if (className) {
+        element.className = className;
+      }
+
+      if (text !== undefined) {
+        element.textContent = text;
+      }
+
+      return element;
+    }
+
+    function createLink(text, url, primary = false) {
+      const link = createElement(
+        'a',
+        `btn btn-sm ${primary ? 'btn-primary' : 'btn-ghost'}`,
+        text
+      );
+
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+
+      return link;
+    }
+
+    function formatDate(date) {
+      if (!date) return 'Fecha desconocida';
+
+      return new Date(date).toLocaleDateString('es-ES', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+    }
+
+    // ==========================================
+    // SISTEMA DE RELEVANCIA
+    // ==========================================
+
+    function relevanceScore(repo) {
+      const daysSinceUpdate = Math.max(
+        0,
+        (Date.now() - new Date(repo.pushed_at).getTime())
+          / 86400000
+      );
+
+      const activity = Math.max(
+        0,
+        100 - daysSinceUpdate
+      );
+
+      return (
+        repo.stargazers_count * 3 +
+        repo.forks_count * 2 +
+        activity * 0.5
+      );
+    }
+
+    // ==========================================
+    // RENDERIZADO DE PROYECTOS
+    // ==========================================
+
+    function renderRepos(repos) {
+      const grid = $('reposGrid');
+
+      grid.replaceChildren();
+
+      if (!repos.length) {
+        grid.append(
+          createElement(
+            'p',
+            '',
+            'No hay proyectos disponibles.'
+          )
+        );
+
+        return;
+      }
+
+      repos.forEach(repo => {
+        const card = createElement('article', 'card');
+
+        card.append(
+          createElement('h3', '', repo.name),
+
+          createElement(
+            'p',
+            '',
+            repo.description || 'Sin descripción.'
+          )
+        );
+
+        const meta = createElement('div', 'card-meta');
+
+        if (repo.language) {
+          const lang = createElement('span');
+          const dot = createElement('span', 'lang-dot');
+
+          dot.style.background =
+            LANG_COLORS[repo.language] || '#a3a3a3';
+
+          lang.append(
+            dot,
+            document.createTextNode(repo.language)
+          );
+
+          meta.append(lang);
+        }
+
+        meta.append(
+          createElement(
+            'span',
+            '',
+            `★ ${repo.stargazers_count}`
+          ),
+
+          createElement(
+            'span',
+            '',
+            `Forks: ${repo.forks_count}`
+          )
+        );
+
+        card.append(meta);
+
+        const actions = createElement('div', 'card-actions');
+
+        actions.append(
+          createLink('Ver código', repo.html_url)
+        );
+
+        if (repo.has_pages) {
+          actions.append(
+            createLink(
+              'Ver demo',
+              `https://${GITHUB_USER.toLowerCase()}.github.io/${repo.name}`,
+              true
+            )
+          );
+        }
+
+        card.append(actions);
+
+        grid.append(card);
+      });
+    }
+
+    // ==========================================
+    // OBTENER RELEASES
+    // ==========================================
+
+    async function getLatestRelease(repo) {
       try {
-        const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`);
-        if (!res.ok) throw new Error('Error de red');
-        const repos = await res.json();
+        const release = await githubFetch(
+          `${API}/repos/${GITHUB_USER}/${repo.name}/releases/latest`
+        );
 
-        const filtered = repos.filter(r => !r.fork).sort((a, b) => b.stargazers_count - a.stargazers_count).slice(0, MAX_REPOS);
+        if (release.draft || release.prerelease) {
+          return null;
+        }
 
-        document.getElementById('statRepos').textContent = repos.filter(r => !r.fork).length;
-        document.getElementById('statStars').textContent = repos.reduce((acc, r) => acc + r.stargazers_count, 0);
+        return {
+          repo,
+          release
+        };
 
-        grid.innerHTML = filtered.map(repo => {
-          const color = LANG_COLORS[repo.language] || '#a3a3a3';
-          const desc = repo.description || 'Sin descripción.';
-          return `
-            <article class="card">
-              <h3>${repo.name}</h3>
-              <p>${desc}</p>
-              <div class="card-meta">
-                ${repo.language ? `<span><span class="lang-dot" style="background:${color}"></span>${repo.language}</span>` : ''}
-                <span>Stars: ${repo.stargazers_count}</span>
-                <span>Forks: ${repo.forks_count}</span>
-              </div>
-              <div class="card-actions">
-                <a href="${repo.html_url}" target="_blank" class="btn btn-sm btn-ghost">Ver código</a>
-                ${repo.has_pages ? `<a href="https://${GITHUB_USER.toLowerCase()}.github.io/${repo.name}" target="_blank" class="btn btn-sm btn-primary">Demo</a>` : ''}
-              </div>
-            </article>
-          `;
-        }).join('');
-
-      } catch (err) {
-        grid.innerHTML = `<p style="color:var(--text-muted)">No se pudieron cargar los repositorios.</p>`;
+      } catch (error) {
+        // Repositorios sin releases: ignorados.
+        return null;
       }
     }
 
-    loadRepos();
+    // ==========================================
+    // RENDERIZAR RELEASES
+    // ==========================================
+
+    function renderReleases(releases) {
+      const grid = $('appsGrid');
+
+      grid.replaceChildren();
+
+      if (!releases.length) {
+        grid.append(
+          createElement(
+            'p',
+            '',
+            'Todavía no hay releases publicados.'
+          )
+        );
+
+        return;
+      }
+
+      releases.forEach(({ repo, release }) => {
+        const card = createElement('article', 'card');
+
+        const releaseTitle =
+          release.name || release.tag_name;
+
+        card.append(
+          createElement('h3', '', repo.name),
+
+          createElement(
+            'p',
+            '',
+            releaseTitle
+          ),
+
+          createElement(
+            'p',
+            '',
+            release.body
+              ? release.body.slice(0, 250)
+              : 'Nueva versión disponible.'
+          )
+        );
+
+        const meta = createElement('div', 'card-meta');
+
+        meta.append(
+          createElement(
+            'span',
+            '',
+            `Versión: ${release.tag_name}`
+          ),
+
+          createElement(
+            'span',
+            '',
+            formatDate(release.published_at)
+          )
+        );
+
+        card.append(meta);
+
+        const actions = createElement('div', 'card-actions');
+
+        actions.append(
+          createLink('Ver release', release.html_url)
+        );
+
+        // Seleccionar el primer archivo descargable.
+        const asset = release.assets?.find(
+          item => item.state === 'uploaded'
+        );
+
+        // Si no hay archivos adjuntos, descargar el código ZIP.
+        const downloadUrl = asset
+          ? asset.browser_download_url
+          : release.zipball_url;
+
+        const downloadName = asset
+          ? `Descargar ${asset.name}`
+          : 'Descargar código ZIP';
+
+        actions.append(
+          createLink(
+            downloadName,
+            downloadUrl,
+            true
+          )
+        );
+
+        card.append(actions);
+
+        grid.append(card);
+      });
+    }
+
+    // ==========================================
+    // CARGAR DATOS DE GITHUB
+    // ==========================================
+
+    async function loadGitHubData() {
+      if (isLoading) return;
+
+      isLoading = true;
+
+      $('updateStatus').textContent =
+        'Actualizando información desde GitHub...';
+
+      try {
+
+        // Obtener repositorios del usuario.
+        const repos = await githubFetch(
+          `${API}/users/${GITHUB_USER}/repos?sort=updated&per_page=100&type=owner`
+        );
+
+        // Excluir forks y repositorios archivados.
+        const originalRepos = repos.filter(
+          repo => !repo.fork && !repo.archived
+        );
+
+        // Estadísticas.
+        $('statRepos').textContent = originalRepos.length;
+
+        $('statStars').textContent =
+          originalRepos.reduce(
+            (total, repo) => total + repo.stargazers_count,
+            0
+          );
+
+        // Ordenar por relevancia.
+        const rankedRepos = [...originalRepos].sort(
+          (a, b) => relevanceScore(b) - relevanceScore(a)
+        );
+
+        // Mostrar únicamente los dos mejores.
+        const featuredRepos = rankedRepos.slice(0, MAX_REPOS);
+
+        renderRepos(featuredRepos);
+
+        // Consultar los releases de los proyectos mejor posicionados.
+        const candidates = rankedRepos.slice(0, RELEASE_SCAN);
+
+        const results = await Promise.all(
+          candidates.map(getLatestRelease)
+        );
+
+        // Ordenar releases por fecha de publicación.
+        const latestReleases = results
+          .filter(Boolean)
+          .sort((a, b) => {
+            return (
+              new Date(b.release.published_at || 0) -
+              new Date(a.release.published_at || 0)
+            );
+          })
+          .slice(0, MAX_RELEASES);
+
+        renderReleases(latestReleases);
+
+        $('statApps').textContent = latestReleases.length;
+
+        lastRefresh = Date.now();
+
+        $('updateStatus').textContent =
+          `Última actualización: ${new Date().toLocaleTimeString('es-ES')}`;
+
+      } catch (error) {
+        console.error('Error cargando GitHub:', error);
+
+        $('updateStatus').textContent =
+          'No se pudo actualizar la información de GitHub.';
+
+        $('reposGrid').replaceChildren(
+          createElement(
+            'p',
+            '',
+            'No se pudieron cargar los proyectos. Inténtalo más tarde.'
+          )
+        );
+
+        $('appsGrid').replaceChildren(
+          createElement(
+            'p',
+            '',
+            'No se pudieron cargar los releases.'
+          )
+        );
+
+      } finally {
+        isLoading = false;
+      }
+    }
+
+    // ==========================================
+    // ACTUALIZACIÓN AUTOMÁTICA
+    // ==========================================
+
+    // Primera carga.
+    loadGitHubData();
+
+    // Actualizar cada 15 minutos.
+    setInterval(() => {
+      loadGitHubData();
+    }, REFRESH_INTERVAL);
+
+    // Actualizar al regresar a la pestaña.
+    document.addEventListener(
+      'visibilitychange',
+      () => {
+        if (
+          document.visibilityState === 'visible' &&
+          Date.now() - lastRefresh >= REFRESH_INTERVAL
+        ) {
+          loadGitHubData();
+        }
+      }
+    );
+
   </script>
+
 </body>
-  </html>
+</html>
