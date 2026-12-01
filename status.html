@@ -1,4 +1,648 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="PhoenixDev — Estado y estadísticas del sitio." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>PhoenixDev — Estado del sitio</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="background.png" />
+
+  <style>
+    :root {
+      --bg-main: #0a0a0a;
+      --bg-card: #141414;
+      --bg-nav: rgba(10, 10, 10, 0.85);
+      --border: #2a2a2a;
+      --text-main: #ffffff;
+      --text-muted: #a3a3a3;
+      --accent: #ffffff;
+      --radius: 12px;
+      --font: 'Inter', system-ui, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    a { text-decoration: none; color: inherit; }
+
+    /* HEADER */
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 800; font-size: 1.2rem; letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex; gap: 30px; list-style: none; align-items: center;
+    }
+    .nav-links a {
+      color: var(--text-muted); font-size: 0.95rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text-main); }
+    .btn-nav {
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      color: var(--text-main) !important;
+      background: var(--bg-card);
+      transition: all 0.2s;
+    }
+    .btn-nav:hover {
+      background: var(--text-main);
+      color: var(--bg-main) !important;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 90px 0 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%; height: 100%;
+      background-image: url('background.png');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.1;
+      mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+      -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      background: var(--bg-card);
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 70px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .eyebrow {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+    .section h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 10px 0 12px;
+    }
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* GRID / CARDS */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    /* STAT CARDS */
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: #444;
+    }
+    .stat-card .label {
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .stat-card .value {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
+    }
+    .stat-card .sub {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    /* CLICKS BREAKDOWN */
+    .clicks-list { display: flex; flex-direction: column; gap: 12px; }
+    .click-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      transition: border-color 0.2s;
+    }
+    .click-row:hover { border-color: #444; }
+    .click-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+    .click-row-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      overflow-wrap: anywhere;
+      flex: 1;
+    }
+    .click-row-count {
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .click-row-bar {
+      height: 6px;
+      background: #1a1a1a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .click-row-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #666, #fff);
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    /* CHART */
+    .chart {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px 12px;
+      overflow-x: auto;
+    }
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      height: 220px;
+      min-width: 100%;
+    }
+    .chart-bar {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 30px;
+      height: 100%;
+    }
+    .chart-bar-fill {
+      width: 100%;
+      max-width: 42px;
+      background: linear-gradient(180deg, #fff, #555);
+      border-radius: 4px 4px 0 0;
+      min-height: 3px;
+      transition: height 0.5s ease;
+    }
+    .chart-bar-value {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .chart-bar-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      white-space: nowrap;
+    }
+
+    /* EMPTY */
+    .empty {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 50px 20px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+    }
+
+    /* BUTTONS */
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--text-main); color: var(--bg-main); }
+    .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--text-muted); background: var(--bg-card); }
+
+    .status {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+
+    /* FOOTER */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      background: var(--bg-main);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--text-muted); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text-main); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero { padding: 60px 0 40px; }
+      .grid { grid-template-columns: 1fr; }
+      .section { padding: 50px 0; }
+      .stat-card .value { font-size: 2rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <nav class="nav container">
+      <a href="index.html" class="logo"><span>PhoenixDev</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html#proyectos">Proyectos</a></li>
+        <li><a href="index.html#apps">Apps</a></li>
+        <li><a href="https://github.com/GoldenMirrow" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="index.html#contacto" class="btn-nav">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero container">
+    <div class="hero-content">
+      <span class="badge">Panel de estadísticas</span>
+      <h1>Estado del sitio</h1>
+      <p class="hero-sub">
+        Visualizaciones, clics por botón y actividad diaria de la página principal.
+      </p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="section container">
+    <div class="grid" id="statsGrid"></div>
+  </section>
+
+  <!-- CLICKS -->
+  <section class="section container">
+    <div class="section-head">
+      <span class="eyebrow">Interacciones</span>
+      <h2>Clics por botón</h2>
+      <p>Cada botón, enlace y acción registrada en la página principal.</p>
+    </div>
+    <div id="clicksBreakdown"></div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section container">
+    <div class="section-head">
+      <span class="eyebrow">Timeline</span>
+      <h2>Actividad reciente</h2>
+      <p>Últimos 14 días con datos (vistas + clics).</p>
+    </div>
+    <div id="timelineChart" class="chart"></div>
+  </section>
+
+  <!-- ACTIONS -->
+  <section class="section container" style="text-align: center;">
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="refreshBtn">Actualizar</button>
+      <button class="btn btn-ghost" id="exportBtn">Exportar JSON</button>
+      <button class="btn btn-ghost" id="clearBtn">Reiniciar datos</button>
+    </div>
+    <p class="status" id="updateStatus">Última actualización: —</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> PhoenixDev. Hecho con código.</p>
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="index.html#proyectos">Proyectos</a>
+        <a href="https://github.com/GoldenMirrow" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // CONFIGURACIÓN
+    // ==========================================
+    const STATS_KEY = 'phoenixdev_stats_v1';
+    const $ = id => document.getElementById(id);
+
+    $('year').textContent = new Date().getFullYear();
+
+    // ==========================================
+    // UTILIDADES
+    // ==========================================
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STATS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        views: 0,
+        uniqueVisitors: [],
+        clicks: {},
+        timeline: [],
+        firstVisit: null,
+        lastVisit: null
+      };
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[c]));
+    }
+
+    function formatDayLabel(dateStr) {
+      const d = new Date(dateStr + 'T00:00:00');
+      return d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+    }
+
+    // ==========================================
+    // RENDER: TARJETAS PRINCIPALES
+    // ==========================================
+    function renderStatsCards(stats) {
+      const uniqueVisits = (stats.uniqueVisitors || []).length;
+      const totalClicks = Object.values(stats.clicks || {})
+        .reduce((a, b) => a + b, 0);
+
+      let topBtn = 'Sin datos';
+      let topCount = 0;
+      for (const [k, v] of Object.entries(stats.clicks || {})) {
+        if (v > topCount) { topBtn = k; topCount = v; }
+      }
+
+      const cards = [
+        { label: 'Visualizaciones', value: stats.views || 0, sub: 'Cargas de index.html' },
+        { label: 'Visitantes únicos', value: uniqueVisits, sub: 'Dispositivos distintos' },
+        { label: 'Clics totales', value: totalClicks, sub: 'Interacciones registradas' },
+        { label: 'Botón más usado', value: topCount, sub: topBtn }
+      ];
+
+      const grid = $('statsGrid');
+      grid.replaceChildren();
+
+      cards.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'stat-card';
+        card.innerHTML = `
+          <div class="label">${escapeHTML(c.label)}</div>
+          <div class="value">${escapeHTML(String(c.value))}</div>
+          <div class="sub">${escapeHTML(String(c.sub))}</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ==========================================
+    // RENDER: CLICS POR BOTÓN
+    // ==========================================
+    function renderClicks(stats) {
+      const container = $('clicksBreakdown');
+      container.replaceChildren();
+
+      const entries = Object.entries(stats.clicks || {})
+        .sort((a, b) => b[1] - a[1]);
+
+      if (!entries.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'Aún no hay clics registrados. Visita la página principal.';
+        container.appendChild(empty);
+        return;
+      }
+
+      const max = entries[0][1];
+      const list = document.createElement('div');
+      list.className = 'clicks-list';
+
+      entries.forEach(([label, count]) => {
+        const pct = Math.max(4, (count / max) * 100);
+        const row = document.createElement('div');
+        row.className = 'click-row';
+        row.innerHTML = `
+          <div class="click-row-head">
+            <span class="click-row-label">${escapeHTML(label)}</span>
+            <span class="click-row-count">${count}</span>
+          </div>
+          <div class="click-row-bar">
+            <div class="click-row-fill" style="width:${pct}%"></div>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+
+      container.appendChild(list);
+    }
+
+    // ==========================================
+    // RENDER: TIMELINE
+    // ==========================================
+    function renderTimeline(stats) {
+      const chart = $('timelineChart');
+      chart.replaceChildren();
+
+      const timeline = (stats.timeline || []).slice(-14);
+
+      if (!timeline.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'Sin actividad registrada todavía.';
+        chart.appendChild(empty);
+        return;
+      }
+
+      const maxVal = Math.max(
+        1,
+        ...timeline.map(t => (t.views || 0) + (t.clicks || 0))
+      );
+
+      const bars = document.createElement('div');
+      bars.className = 'chart-bars';
+
+      timeline.forEach(t => {
+        const total = (t.views || 0) + (t.clicks || 0);
+        const h = Math.max(3, (total / maxVal) * 100);
+
+        const bar = document.createElement('div');
+        bar.className = 'chart-bar';
+        bar.title = `${t.date} → ${t.views || 0} vistas, ${t.clicks || 0} clics`;
+
+        bar.innerHTML = `
+          <span class="chart-bar-value">${total}</span>
+          <div class="chart-bar-fill" style="height:${h}%;"></div>
+          <span class="chart-bar-label">${formatDayLabel(t.date)}</span>
+        `;
+        bars.appendChild(bar);
+      });
+
+      chart.appendChild(bars);
+    }
+
+    // ==========================================
+    // RENDER GLOBAL
+    // ==========================================
+    function renderAll() {
+      const stats = loadStats();
+      renderStatsCards(stats);
+      renderClicks(stats);
+      renderTimeline(stats);
+      $('updateStatus').textContent =
+        `Última actualización: ${new Date().toLocaleTimeString('es-ES')}`;
+    }
+
+    // ==========================================
+    // ACCIONES
+    // ==========================================
+    $('refreshBtn').addEventListener('click', renderAll);
+
+    $('exportBtn').addEventListener('click', () => {
+      const stats = loadStats();
+      const blob = new Blob(
+        [JSON.stringify(stats, null, 2)],
+        { type: 'application/json' }
+      );
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `phoenixdev-stats-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    $('clearBtn').addEventListener('click', () => {
+      if (confirm('¿Seguro que quieres reiniciar todas las estadísticas locales?')) {
+        try {
+          localStorage.removeItem(STATS_KEY);
+          localStorage.removeItem('phoenixdev_visitor_id');
+        } catch (e) {}
+        renderAll();
+      }
+    });
+
+    // ==========================================
+    // INICIALIZACIÓN Y SINCRONIZACIÓN
+    // ==========================================
+    renderAll();
+
+    // Auto-refresh cada 10s
+    setInterval(renderAll, 10000);
+
+    // Sincronizar si otra pestaña modifica las stats
+    window.addEventListener('storage', (e) => {
+      if (e.key === STATS_KEY) renderAll();
+    });
+  </script>
+
+</body>
 </html>
