@@ -1009,6 +1009,99 @@
       }
     );
 
+<!-- ==========================================
+     ANALÍTICAS LOCALES (PhoenixDev)
+     ========================================== -->
+(function () {
+  const KEY = 'phoenixdev_stats_v1';
+  const VISITOR_KEY = 'phoenixdev_visitor_id';
+
+  function getStats() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return {
+      views: 0,
+      uniqueVisitors: [],
+      clicks: {},
+      timeline: [],
+      firstVisit: null,
+      lastVisit: null
+    };
+  }
+
+  function saveStats(s) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+
+  function today() {
+    return new Date().toISOString().split('T')[0];
+  }
+
+  function ensureTimelineEntry(stats) {
+    const t = today();
+    let entry = stats.timeline.find(x => x.date === t);
+    if (!entry) {
+      entry = { date: t, views: 0, clicks: 0 };
+      stats.timeline.push(entry);
+    }
+    stats.timeline = stats.timeline.slice(-30);
+    return entry;
+  }
+
+  function trackView() {
+    const stats = getStats();
+    stats.views = (stats.views || 0) + 1;
+    stats.lastVisit = new Date().toISOString();
+    if (!stats.firstVisit) stats.firstVisit = stats.lastVisit;
+
+    let vid = null;
+    try { vid = localStorage.getItem(VISITOR_KEY); } catch (e) {}
+    if (!vid) {
+      vid = 'v_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      try { localStorage.setItem(VISITOR_KEY, vid); } catch (e) {}
+    }
+    stats.uniqueVisitors = stats.uniqueVisitors || [];
+    if (!stats.uniqueVisitors.includes(vid)) stats.uniqueVisitors.push(vid);
+
+    ensureTimelineEntry(stats).views++;
+    saveStats(stats);
+  }
+
+  function trackClick(label) {
+    if (!label) return;
+    const stats = getStats();
+    stats.clicks = stats.clicks || {};
+    stats.clicks[label] = (stats.clicks[label] || 0) + 1;
+    ensureTimelineEntry(stats).clicks++;
+    saveStats(stats);
+  }
+
+  function getLabel(el) {
+    if (el.dataset && el.dataset.track) return el.dataset.track;
+
+    const href = el.getAttribute('href') || '';
+    const text = (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 40);
+
+    if (href.includes('github.com')) return 'GitHub';
+    if (href.startsWith('mailto:')) return 'Email';
+    if (href.startsWith('#')) return 'Nav: ' + (text || href);
+    return text || 'Botón sin nombre';
+  }
+
+  // 1) Registrar visualización
+  trackView();
+
+  // 2) Registrar clics (delegación, fase captura para no romper navegación)
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('a, button');
+    if (!el) return;
+    trackClick(getLabel(el));
+  }, true);
+})();
+
+
   </script>
 
 </body>
