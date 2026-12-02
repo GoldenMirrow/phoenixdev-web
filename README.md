@@ -6,7 +6,7 @@ Desarrollador enfocado en herramientas de línea de comandos, automatización de
 
 <p align="center">
   <img src="https://github-readme-stats.vercel.app/api?username=GoldenMirrow&show_icons=true&theme=tokyonight&hide_border=true" alt="Estadísticas de GitHub de GoldenMirrow" height="180" />
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=GoldenMirrow&layout=compact&theme=tokyonight&hide_border=true&langs_count=8" alt="Lenguajes más usados por GoldenMirrow" height="180" />
+  <img src="(https://github-readme-stats.vercel.app/api?username=GoldenMirrow&show_icons=true&theme=chartreuse-dark&hide_border=true)" alt="Lenguajes más usados por GoldenMirrow" height="180" />
 </p>
 
 ## Racha de contribuciones
